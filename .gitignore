@@ -19,3 +19,9 @@
 
 # macOS files
 .DS_Store
+
+# Editor backup files
+*~
+
+# Temporary deployment configuration backups
+/docker-compose.osaka.yml.before-*
