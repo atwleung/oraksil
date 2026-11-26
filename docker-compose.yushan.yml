@@ -1,0 +1,18 @@
+services:
+  azumma:
+    image: oraksil/azumma:yushan
+    build:
+      context: ./azumma
+
+  esekki:
+    image: oraksil/esekki:yushan
+    build:
+      context: ./esekki
+
+  orakki:
+    image: orakki:sdp-sendonly-exp
+    build:
+      context: ./orakki
+      dockerfile: Dockerfile
+
+
