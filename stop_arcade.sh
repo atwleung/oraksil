@@ -8,5 +8,3 @@ docker compose \
   -f docker-compose.yml \
   -f docker-compose.osaka.yml \
   stop
-
-

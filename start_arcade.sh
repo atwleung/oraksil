@@ -9,5 +9,3 @@ docker compose \
   -f docker-compose.osaka.yml \
   up -d --no-build \
   db mq turn azumma esekki gipan orakki caddy
-
-
