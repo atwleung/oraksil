@@ -1,0 +1,13 @@
+arcade.tleung.net {
+    basic_auth {
+        arcade REPLACE_WITH_BCRYPT_PASSWORD_HASH
+    }
+
+    handle /api/* {
+        reverse_proxy azumma:8000
+    }
+
+    handle {
+        reverse_proxy esekki:3000
+    }
+}

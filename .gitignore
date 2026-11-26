@@ -25,3 +25,6 @@
 
 # Temporary deployment configuration backups
 /docker-compose.osaka.yml.before-*
+
+# Local Caddy configuration containing authentication credentials
+/Caddyfile.osaka
