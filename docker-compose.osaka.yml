@@ -1,0 +1,62 @@
+services:
+  db:
+    ports: !reset []
+
+  mq:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.osaka:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+  azumma:
+    image: oraksil/azumma:osaka
+    pull_policy: never
+    ports: !reset []
+    environment:
+      GIN_MODE: release
+      CORS_ORIGIN: https://arcade.tleung.net
+      TURN_SECRET_KEY: ${OSAKA_TURN_SECRET:?TURN secret required}
+
+  esekki:
+    image: oraksil/esekki:osaka
+    pull_policy: never
+    ports: !reset []
+
+  orakki:
+    image: oraksil/orakki:osaka
+    pull_policy: never
+    environment:
+      TURN_SECRET_KEY: ${OSAKA_TURN_SECRET:?TURN secret required}
+
+  gipan:
+    image: sangwonl/gipan:latest
+    environment:
+      GAME: tndrcade
+
+  turn:
+    command:
+      - -n
+      - --log-file=stdout
+      - --external-ip=172.235.200.209
+      - --fingerprint
+      - --realm=oraksil
+      - --use-auth-secret
+      - --static-auth-secret=${OSAKA_TURN_SECRET:?TURN secret required}
+      - --min-port=49160
+      - --max-port=49200
+    ports:
+      - "3478:3478"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
+
+volumes:
+  caddy_data:
+  caddy_config:
